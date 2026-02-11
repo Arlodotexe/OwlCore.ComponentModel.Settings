@@ -442,6 +442,9 @@ public class SettingsBaseTests
 
         async void OnChanged(object? sender, PropertyChangedEventArgs e)
         {
+            if (savedTaskCompletionSource.Task.IsCompleted)
+                return;
+
             if (settings.State)
             {
                 // Trips another PropertyChanged call
@@ -451,7 +454,7 @@ public class SettingsBaseTests
             if (!settings.State)
             {
                 await settings.SaveAsync();
-                savedTaskCompletionSource.SetResult();
+                savedTaskCompletionSource.TrySetResult();
             }
         }
     }
@@ -478,8 +481,11 @@ public class SettingsBaseTests
 
         async void OnChanged(object? sender, PropertyChangedEventArgs e)
         {
+            if (savedTaskCompletionSource.Task.IsCompleted)
+                return;
+
             await settings.SaveAsync();
-            savedTaskCompletionSource.SetResult();
+            savedTaskCompletionSource.TrySetResult();
         }
     }
 

@@ -52,12 +52,22 @@ namespace OwlCore.ComponentModel
         /// <summary>
         /// Gets a value indicating whether changes have been made to properties which have not yet been saved to disk.
         /// </summary>
-        public bool HasUnsavedChanges => _runtimeStorage.Values.Any(x => x.IsDirty);
+        /// <remarks>
+        /// This is computed state and generally shouldn't be serialized. If you serialize settings objects,
+        /// consider overriding this property in your derived settings type and applying ignore attributes
+        /// for the serializer you're using.
+        /// </remarks>
+        public virtual bool HasUnsavedChanges => _runtimeStorage.Values.Any(x => x.IsDirty);
 
         /// <summary>
         /// A folder abstraction where the settings are stored and persisted.
         /// </summary>
-        public IModifiableFolder Folder { get; }
+        /// <remarks>
+        /// This member is not expected to be serializable. If you serialize settings objects,
+        /// consider overriding this property in your derived settings type and applying ignore attributes
+        /// for the serializer you're using.
+        /// </remarks>
+        public virtual IModifiableFolder Folder { get; }
 
         /// <summary>
         /// Stores a settings value.
