@@ -14,13 +14,17 @@
 		<AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
 
 		<Author>Arlo Godfrey</Author>
-		<Version>0.1.1</Version>
+		<Version>0.1.2</Version>
 		<Product>OwlCore</Product>
 		<Description></Description>
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 		<PackageIcon>logo.png</PackageIcon>
 		<PackageProjectUrl>https://github.com/Arlodotexe/OwlCore.ComponentModel.Settings</PackageProjectUrl>
 		<PackageReleaseNotes>
+--- 0.1.2 ---
+[Fixed]
+Made SettingsBase serializable-friendly by allowing Folder/HasUnsavedChanges to be overridden (e.g., to apply serializer ignore attributes).
+
 --- 0.1.1 ---
 [Improvements]
 Updated OwlCore.ComponentModel to 0.9.1.
