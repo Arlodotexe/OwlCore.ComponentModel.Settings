@@ -11,15 +11,19 @@ jobs:
   build-and-publish:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v6
+    
     - name: Setup .NET
-      uses: actions/setup-dotnet@v2
+      uses: actions/setup-dotnet@v5
       with:
-        dotnet-version: 8.0.x
+        dotnet-version: 10.0.x
+
     - name: Restore dependencies
       run: dotnet restore
+      
     - name: Build
       run: dotnet build --no-restore -p:Configuration=Release
+    
     - name: Publish to NuGet
       run: dotnet nuget push "/home/runner/work/OwlCore.ComponentModel.Settings/OwlCore.ComponentModel.Settings/src/bin/Release/OwlCore.ComponentModel.Settings.*.*.*.nupkg" --skip-duplicate --api-key ${{secrets.NUGET_KEY}} --source https://api.nuget.org/v3/index.json
       
